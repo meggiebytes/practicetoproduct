@@ -1105,6 +1105,36 @@
   .team-quote figcaption { font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   /* Working with clients */
   .client-callout { max-width: 760px; margin: 16px 0 0; padding: 16px 20px; background: var(--accent-soft); border-radius: 8px; font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 1.45; text-wrap: pretty; }
+  .cv-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .cv-chips span { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 14px; }
+  .cv-arrow { margin: 10px 0; text-align: center; font-size: 22px; line-height: 1; color: var(--accent); }
+  .cv-target { max-width: 240px; margin: 0 auto; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: #fff; text-align: center; font-weight: 600; }
+  .cv-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .step-visual .cv-tiles svg { color: var(--accent); }
+  .step-visual svg.cv-iceberg { max-width: 470px; margin: 0 auto; }
+  .ice-water { fill: var(--accent-soft); }
+  .ice-line { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .ice-tip, .ice-base { fill: var(--surface); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+  .ice-arrow, .ice-head { fill: none; stroke: var(--warn); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ice-label { fill: var(--ink); font: 500 13px var(--font-body); }
+  .ice-strong { font: 600 15px var(--font-display); }
+  .ice-note { fill: var(--warn); font: 500 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  .cv-bubbles { display: grid; gap: 8px; }
+  .cv-bubble { justify-self: start; margin: 0; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: var(--bg); border: 1px solid var(--line); }
+  .cv-bubble-me { justify-self: end; border-radius: 14px 14px 4px 14px; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .cv-node { max-width: 220px; margin: 0 auto; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: #fff; text-align: center; font-weight: 600; }
+  .cv-branch { display: block; width: 100%; height: 32px; }
+  .cv-branch path { fill: none; stroke: var(--line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .cv-legs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cv-legs div { min-width: 0; padding: 14px; border-radius: 8px; background: var(--bg); text-align: center; }
+  .cv-legs .ref-tag { margin-bottom: 6px; }
+  .cv-legs strong { font-size: 15px; line-height: 1.35; }
+  .cv-stats { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .cv-stats div { min-width: 0; padding: 14px 12px; border-radius: 14px; background: var(--bg); }
+  .cv-stats dt { font: 700 28px/1.1 var(--font-display); color: var(--accent); min-height: 32px; }
+  .cv-stats dt svg { width: 30px; height: 30px; }
+  .cv-stats dd { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+  @media (max-width: 420px) { .cv-stats, .cv-legs { grid-template-columns: minmax(0, 1fr); } }
   /* Philosophies */
   .philo-split { grid-template-columns: minmax(0, 360px) 340px; gap: 32px; justify-content: start; align-items: start; margin-top: 12px; }
   .philo-left { grid-template-columns: 340px minmax(0, 360px); }
@@ -2057,48 +2087,123 @@
       <li class="step">
         <span class="step-num" aria-hidden="true">1</span>
         <div class="step-body">
-          <h3>Hear from every kind of client</h3>
-          <p class="step-lede">I talk with clients who reach us through support tickets, Customer Success and Sales, beta volunteers, single-office practices and multi-location DSOs. Each one sees the problem from a different angle, and the full picture needs all of them.</p>
+          <div class="step-split">
+            <div>
+            <h3>Hear from every kind of client</h3>
+            <p class="step-lede">I talk with clients who reach us through support tickets, Customer Success and Sales, beta volunteers, single-office practices and multi-location DSOs. Each one sees the problem from a different angle, and the full picture needs all of them.</p>
+            </div>
+          <figure class="step-visual" aria-label="Six sources of client input, from support tickets to DSOs, combine into the full picture">
+            <div class="cv-chips"><span>Support tickets</span><span>Customer Success</span><span>Sales</span><span>Beta volunteers</span><span>Single-office practices</span><span>Multi-location DSOs</span></div>
+            <div class="cv-arrow" aria-hidden="true">↓</div>
+            <div class="cv-target">The full picture</div>
+          </figure>
+          </div>
         </div>
       </li>
 
       <li class="step">
         <span class="step-num" aria-hidden="true">2</span>
         <div class="step-body">
-          <h3>See it their way</h3>
-          <p class="step-lede">Interviews, screen shares of their workflow, site visits and watching them work. Each format shows me something different, and together they show how the work really gets done in their office.</p>
+          <div class="step-split">
+            <div>
+            <h3>See it their way</h3>
+            <p class="step-lede">Interviews, screen shares of their workflow, site visits and watching them work. Each format shows me something different, and together they show how the work really gets done in their office.</p>
+            </div>
+          <figure class="step-visual" aria-label="Four ways to see the real workflow: interviews, screen shares, site visits and watching them work">
+            <div class="cv-tiles">
+              <div class="biz-tile"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg><strong>Interviews</strong><span>What they say</span></div>
+              <div class="biz-tile"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><strong>Screen shares</strong><span>How they click</span></div>
+              <div class="biz-tile"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><strong>Site visits</strong><span>Where they work</span></div>
+              <div class="biz-tile"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><strong>Watching them work</strong><span>What they do</span></div>
+            </div>
+          </figure>
+          </div>
         </div>
       </li>
 
       <li class="step">
         <span class="step-num" aria-hidden="true">3</span>
         <div class="step-body">
-          <h3>Build beta programs on relationships</h3>
-          <p class="step-lede">Relationships are the core tenet of my beta programs. I build the kind of trust where clients can tell me anything, and I listen without getting defensive. I bring <a href="#philosophy" data-view="philosophy">curiosity</a> to their thoughts and dig until I understand the real problem, not just the request.</p>
+          <div class="step-split">
+            <div>
+            <h3>Build beta programs on relationships</h3>
+            <p class="step-lede">Relationships are the core tenet of my beta programs. I build the kind of trust where clients can tell me anything, and I listen without getting defensive. I bring <a href="#philosophy" data-view="philosophy">curiosity</a> to their thoughts and dig until I understand the real problem, not just the request.</p>
+            </div>
+          <figure class="step-visual" aria-label="An iceberg: the request is the small tip above the water, the real problem is the larger part below, and curiosity reaches it">
+            <svg class="cv-iceberg" viewBox="0 0 360 210" role="presentation">
+              <rect class="ice-water" x="0" y="62" width="360" height="148" rx="10"/>
+              <path class="ice-tip" d="M150 62 L172 22 L186 36 L204 62 Z"/>
+              <path class="ice-base" d="M150 62 L204 62 L240 86 L256 132 L228 174 L168 190 L116 170 L96 126 L114 86 Z"/>
+              <line class="ice-line" x1="0" y1="62" x2="360" y2="62"/>
+              <path class="ice-arrow" d="M304 44 V150"/>
+              <path class="ice-head" d="M298 142 L304 154 L310 142"/>
+              <text class="ice-label" x="214" y="34">The request</text>
+              <text class="ice-label ice-strong" x="177" y="134" text-anchor="middle">The real problem</text>
+              <text class="ice-note" x="304" y="174" text-anchor="middle">Curiosity</text>
+            </svg>
+          </figure>
+          </div>
         </div>
       </li>
 
       <li class="step">
         <span class="step-num" aria-hidden="true">4</span>
         <div class="step-body">
-          <h3>Clear is kind</h3>
-          <p class="step-lede">I keep conversations transparent and direct. When the answer is "no" or "not yet," I say so and explain why. I can handle a client's disappointment, and I help solve what I can.</p>
+          <div class="step-split">
+            <div>
+            <h3>Clear is kind</h3>
+            <p class="step-lede">I keep conversations transparent and direct. When the answer is "no" or "not yet," I say so and explain why. I can handle a client's disappointment, and I help solve what I can.</p>
+            </div>
+          <figure class="step-visual" aria-label="Every answer comes with a reason, and with what I can do now">
+            <div class="cv-bubbles">
+              <p class="cv-bubble"><b>Yes.</b> Here's when.</p>
+              <p class="cv-bubble"><b>Not yet.</b> Here's why.</p>
+              <p class="cv-bubble"><b>No.</b> Here's why.</p>
+              <p class="cv-bubble cv-bubble-me">And here's what I can do now.</p>
+            </div>
+          </figure>
+          </div>
         </div>
       </li>
 
       <li class="step">
         <span class="step-num" aria-hidden="true">5</span>
         <div class="step-body">
-          <h3>Close the loop</h3>
-          <p class="step-lede">How I follow up depends on the feature. If we're still improving it, I keep the conversation going. If it's done, I monitor feedback and keep a record, so it's ready if we ever revisit it.</p>
+          <div class="step-split">
+            <div>
+            <h3>Close the loop</h3>
+            <p class="step-lede">How I follow up depends on the feature. If we're still improving it, I keep the conversation going. If it's done, I monitor feedback and keep a record, so it's ready if we ever revisit it.</p>
+            </div>
+          <figure class="step-visual" aria-label="After a release, a feature still being improved keeps the conversation going; a finished feature gets monitored with a record kept">
+            <div class="cv-fork">
+              <div class="cv-node">Feature released</div>
+              <svg class="cv-branch" viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0 V14 M50 14 H150 M50 14 V32 M150 14 V32"/></svg>
+              <div class="cv-legs">
+                <div><span class="ref-tag">Still improving</span><strong>Keep the conversation going</strong></div>
+                <div><span class="ref-tag">Done</span><strong>Monitor feedback and keep a record</strong></div>
+              </div>
+            </div>
+          </figure>
+          </div>
         </div>
       </li>
 
       <li class="step">
         <span class="step-num" aria-hidden="true">6</span>
         <div class="step-body">
-          <h3>Relationships that last</h3>
-          <p class="step-lede">Clients trust me. I have a reputation for solutions and support, and some reach out years after we've stopped working together, because they know I'll help them find the support they need. My email signature includes a scheduling link, and I encourage clients to book time with me, no permission needed.</p>
+          <div class="step-split">
+            <div>
+            <h3>Relationships that last</h3>
+            <p class="step-lede">Clients trust me. I have a reputation for solutions and support, and some reach out years after we've stopped working together, because they know I'll help them find the support they need. My email signature includes a scheduling link, and I encourage clients to book time with me, no permission needed.</p>
+            </div>
+          <figure class="step-visual" aria-label="Zero clients asked to be reassigned; clients reach out years later; an open scheduling link with no permission needed">
+            <dl class="cv-stats">
+              <div><dt>0</dt><dd>clients who asked to be reassigned</dd></div>
+              <div><dt>Years</dt><dd>later, clients still reach out</dd></div>
+              <div><dt><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></dt><dd>open scheduling link, no permission needed</dd></div>
+            </dl>
+          </figure>
+          </div>
           <p class="client-callout">In my years as a trainer, project manager and account manager, no client ever asked to be reassigned. I was often given the harder accounts: clients who needed extra attention, patience and hand-holding, or direct communication, because I don't shy away from hard conversations.</p>
         </div>
       </li>
